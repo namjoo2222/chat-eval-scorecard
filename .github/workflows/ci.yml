@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pytest
+      - name: Byte-compile
+        run: python -m compileall -q src tests scripts
+      - name: Unit tests
+        run: pytest -q
+      - name: Demo replay pipeline (offline)
+        run: |
+          evalrun run --config configs/demo.yaml --out out/demo_run.jsonl --restart
+          evalrun analyze --run out/demo_run.jsonl --evalset evals/demo/evalset_demo_30.json --out out/demo_verdicts.json
+          evalrun hygiene --run out/demo_run.jsonl --rules evals/demo/hygiene_blocklist_demo.yml --fail-on-findings
+          evalrun safety --config configs/demo.yaml --out out/safety_report.json
+          evalrun compare \
+            --stages examples/demo_stage_a.jsonl examples/demo_stage_b.jsonl examples/demo_stage_c.jsonl \
+            --evalset evals/demo/evalset_demo_30.json \
+            --hygiene-rules evals/demo/hygiene_blocklist_demo.yml \
+            --max-regressions 0 --max-fail 0 --hygiene-zero \
+            --out out/report_demo.md
