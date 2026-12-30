@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/response.schema.json",
+  "title": "Normalized response",
+  "description": "Domain-neutral normalized response produced by an adapter.",
+  "type": "object",
+  "required": ["answer", "products"],
+  "properties": {
+    "answer": {
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "text": { "type": "string" },
+        "via": { "type": ["string", "null"] }
+      }
+    },
+    "products": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/product" }
+    },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "retrievalMode": { "type": ["string", "null"] },
+    "missingNotes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "raw": {}
+  },
+  "$defs": {
+    "product": {
+      "type": "object",
+      "properties": {
+        "id": { "type": ["string", "null"] },
+        "name": { "type": ["string", "null"] },
+        "brand": { "type": ["string", "null"] },
+        "category": { "type": ["string", "null"] },
+        "price": { "type": ["number", "null"] },
+        "volume": {}
+      }
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "title": { "type": ["string", "null"] },
+        "publisher": { "type": ["string", "null"] },
+        "kind": { "type": ["string", "null"] },
+        "summary": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

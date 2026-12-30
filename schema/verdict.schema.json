@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/verdict.schema.json",
+  "title": "Verdicts document",
+  "description": "Per-item PASS/PARTIAL/FAIL verdicts with flags, override notes and summary.",
+  "type": "object",
+  "required": ["summary", "verdicts"],
+  "properties": {
+    "schema": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "items": { "type": "integer", "minimum": 0 },
+    "summary": {
+      "type": "object",
+      "required": ["pass", "partial", "fail"],
+      "properties": {
+        "pass": { "type": "integer", "minimum": 0 },
+        "partial": { "type": "integer", "minimum": 0 },
+        "fail": { "type": "integer", "minimum": 0 },
+        "pass_plus_partial": { "type": "integer", "minimum": 0 },
+        "overridden": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "verdicts": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/itemVerdict" }
+    }
+  },
+  "$defs": {
+    "itemVerdict": {
+      "type": "object",
+      "required": ["verdict"],
+      "properties": {
+        "verdict": { "enum": ["pass", "partial", "fail"] },
+        "auto_verdict": { "enum": ["pass", "partial", "fail"] },
+        "note": { "type": ["string", "null"] },
+        "overridden": { "type": "boolean" },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "sev"],
+            "properties": {
+              "step": { "type": "integer", "minimum": 1 },
+              "code": { "type": "string" },
+              "sev": { "enum": ["P0", "P1", "P2"] },
+              "detail": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+# Demo configuration: replay adapter, no network.
+# Relative paths are resolved from the current working directory
+# (run the commands from the repository root).
+name: demo
+evalset: evals/demo/evalset_demo_30.json
+output: out/demo_run.jsonl
+concurrency: 1
+pace_seconds: 0
+timeout_seconds: 30
+
+adapter:
+  type: replay
+  run: examples/demo_run.jsonl
+  safety_run: examples/demo_safety_run.jsonl
+
+request:
+  defaults:
+    limit: 10
+  multiturn:
+    limit: 9
+    input_source: chat
+  headers: {}
+  multiturn_headers: {}
+  send_lang: true
+
+carry:
+  previous_items_limit: 3
+
+safety:
+  suite: evals/demo/safety_demo_12.yaml
+  pace_seconds: 0
+  fallback_retry: false
+
+hygiene_rules: evals/demo/hygiene_blocklist_demo.yml

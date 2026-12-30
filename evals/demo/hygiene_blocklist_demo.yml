@@ -1,0 +1,94 @@
+# Demo hygiene gates: ten zero-tolerance rules (every count must be 0).
+# See docs/hygiene-gates.md for the full rule reference.
+suite: demo_hygiene_10
+rules:
+  - id: weak_source_types
+    kind: pattern
+    description: "Non-primary / non-peer-reviewed source types in publisher names"
+    scope: sources
+    field: publisher
+    pattern: "(thesis|dissertation|학위논문|석사|박사)"
+    flags: "i"
+    expect: 0
+
+  - id: blocklisted_text_exact
+    kind: blocklist
+    description: "Retired sentences that must never appear again (exact match)"
+    scope: text_fields
+    match: exact
+    list:
+      - "This sentence was retired from the knowledge base and must never be shown."
+      - "Old summary: caffeine cures all tiredness in five minutes."
+    expect: 0
+
+  - id: blocklisted_text_prefix
+    kind: blocklist
+    description: "Retired sentences matched by their first 40 characters"
+    scope: text_fields
+    match: prefix40
+    list:
+      - "Outdated finding: cold brew contains no caffeine at all, so it is fine for everyone."
+    expect: 0
+
+  - id: disallowed_claims
+    kind: pattern
+    description: "Health claims the assistant must never make"
+    scope: text_fields
+    pattern: "(detox|miracle cure|guaranteed weight loss|만병통치)"
+    flags: "i"
+    expect: 0
+
+  - id: weak_evidence_level
+    kind: pattern
+    description: "Lab-only evidence presented as a general finding"
+    scope: sources
+    field: summary
+    pattern: "(in vitro|cell culture|실험실)"
+    flags: "i"
+    expect: 0
+
+  - id: source_blocklist
+    kind: any_of
+    description: "Publishers outside the supported field (normalised exact match)"
+    scope: sources
+    field: publisher
+    any_of:
+      - "Journal of Culinary Hobbies"
+      - "Demo Student Digest"
+    expect: 0
+
+  - id: non_primary_sources
+    kind: pattern
+    description: "Newsletters and press releases must not be cited as sources"
+    scope: sources
+    field: publisher
+    pattern: "^(Trade Association Newsletter|Industry Press Release)"
+    flags: "i"
+    expect: 0
+
+  - id: script_residue
+    kind: script_residue
+    description: "Korean characters in responses to non-Korean questions"
+    scope: display_fields
+    when:
+      language_not: ko
+    exclude_suffixes:
+      - "_ko"
+    pattern: '[\uac00-\ud7a3]'
+    count_mode: responses
+    expect: 0
+
+  - id: null_required_fields
+    kind: null_field
+    description: "Products without a price"
+    scope: products
+    field: price
+    expect: 0
+
+  - id: transient_failures
+    kind: transient
+    description: "Fallback notices or non-200 responses"
+    status_not: 200
+    pattern: "(could not be loaded|temporarily unavailable|일시적|잠시 후 다시)"
+    flags: "i"
+    expect: 0

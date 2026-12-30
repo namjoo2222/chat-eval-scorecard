@@ -1,0 +1,73 @@
+# Example configuration for a real JSON-over-HTTP endpoint.
+# Replace the placeholder endpoint with your own service; never write API keys
+# in config files (use an environment variable name instead).
+name: example-http
+evalset: evals/demo/evalset_demo_30.json
+output: out/example_run.jsonl
+concurrency: 2
+pace_seconds: 3.2
+timeout_seconds: 60
+
+adapter:
+  type: http_json
+  endpoint: https://example.com/api/chat
+  include_raw: true
+
+retry:
+  rate_limit:
+    max_attempts: 4
+    delay_seconds: 25
+  server_error:
+    max_attempts: 3
+    delay_seconds: 8
+  network:
+    max_attempts: 3
+    delay_seconds: 6
+
+request:
+  defaults:
+    limit: 10
+  multiturn:
+    limit: 9
+    input_source: chat
+  headers:
+    Accept: application/json
+  send_lang: true
+
+# Canonical request key -> wire key. Remove a mapping to omit that key.
+request_map:
+  text: text
+  lang: lang
+  limit: limit
+  previous: previous
+  previous_items: previous_items
+  input_source: input_source
+
+# Canonical response field -> dotted path in the raw JSON response.
+response_map:
+  answer_text: answer.text
+  answer_via: answer.via
+  products: products
+  sources: sources
+  retrieval_mode: retrievalMode
+  missing_notes: missingNotes
+
+# Normalized product field -> dotted path inside each product object.
+product_map:
+  id: id
+  name: name
+  brand: brand
+  category: category
+  price: price
+  volume: volume
+
+source_map:
+  title: title
+  publisher: publisher
+  kind: kind
+  summary: summary
+
+carry:
+  keep_previous_items_on_clarify: true
+  keep_previous_items_on_list_consult: true
+  previous_items_limit: 3

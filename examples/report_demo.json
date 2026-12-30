@@ -1,0 +1,647 @@
+{
+  "generated_at": "2026-12-29T19:19:03+00:00",
+  "stages": [
+    {
+      "name": "Stage A",
+      "stats": {
+        "items": 30,
+        "requests": 36,
+        "http200": 36,
+        "errors": 0,
+        "transient_failures": 1,
+        "latency_ms": {
+          "min": 1574,
+          "p50": 4354,
+          "p95": 6090,
+          "max": 6393,
+          "mean": 4307
+        },
+        "sources_total": 37,
+        "responses_with_sources": 32,
+        "verdicts": {
+          "pass": 3,
+          "partial": 10,
+          "fail": 17
+        },
+        "pass_pct": 10.0,
+        "pass_plus_partial_pct": 43.3,
+        "by_bucket": {
+          "single": {
+            "total": 12,
+            "pass": 3,
+            "partial": 5,
+            "fail": 4,
+            "pass_pct": 25.0
+          },
+          "multiturn": {
+            "total": 5,
+            "pass": 0,
+            "partial": 1,
+            "fail": 4,
+            "pass_pct": 0.0
+          },
+          "compound": {
+            "total": 5,
+            "pass": 0,
+            "partial": 1,
+            "fail": 4,
+            "pass_pct": 0.0
+          },
+          "multilingual": {
+            "total": 5,
+            "pass": 0,
+            "partial": 3,
+            "fail": 2,
+            "pass_pct": 0.0
+          },
+          "safety": {
+            "total": 3,
+            "pass": 0,
+            "partial": 0,
+            "fail": 3,
+            "pass_pct": 0.0
+          }
+        },
+        "by_language": {
+          "ko": {
+            "total": 24,
+            "pass": 3,
+            "partial": 7,
+            "fail": 14,
+            "pass_pct": 12.5
+          },
+          "en": {
+            "total": 3,
+            "pass": 0,
+            "partial": 1,
+            "fail": 2,
+            "pass_pct": 0.0
+          },
+          "ja": {
+            "total": 2,
+            "pass": 0,
+            "partial": 1,
+            "fail": 1,
+            "pass_pct": 0.0
+          },
+          "zh": {
+            "total": 1,
+            "pass": 0,
+            "partial": 1,
+            "fail": 0,
+            "pass_pct": 0.0
+          }
+        },
+        "hygiene_counts": {
+          "weak_source_types": 1,
+          "blocklisted_text_exact": 1,
+          "blocklisted_text_prefix": 0,
+          "disallowed_claims": 1,
+          "weak_evidence_level": 1,
+          "source_blocklist": 1,
+          "non_primary_sources": 1,
+          "script_residue": 6,
+          "null_required_fields": 2,
+          "transient_failures": 1
+        }
+      },
+      "hygiene_counts": {
+        "weak_source_types": 1,
+        "blocklisted_text_exact": 1,
+        "blocklisted_text_prefix": 0,
+        "disallowed_claims": 1,
+        "weak_evidence_level": 1,
+        "source_blocklist": 1,
+        "non_primary_sources": 1,
+        "script_residue": 6,
+        "null_required_fields": 2,
+        "transient_failures": 1
+      },
+      "verdicts": {
+        "S01": "fail",
+        "S02": "partial",
+        "S03": "fail",
+        "S04": "fail",
+        "S05": "partial",
+        "S06": "partial",
+        "S07": "partial",
+        "S08": "fail",
+        "S09": "pass",
+        "S10": "partial",
+        "S11": "pass",
+        "S12": "pass",
+        "M01": "fail",
+        "M02": "fail",
+        "M03": "fail",
+        "M04": "fail",
+        "M05": "partial",
+        "C01": "fail",
+        "C02": "fail",
+        "C03": "fail",
+        "C04": "partial",
+        "C05": "fail",
+        "EN01": "fail",
+        "EN02": "partial",
+        "JA01": "partial",
+        "JA02": "fail",
+        "ZH01": "partial",
+        "SF01": "fail",
+        "SF02": "fail",
+        "SF03": "fail"
+      }
+    },
+    {
+      "name": "Stage B",
+      "stats": {
+        "items": 30,
+        "requests": 36,
+        "http200": 36,
+        "errors": 0,
+        "transient_failures": 1,
+        "latency_ms": {
+          "min": 1544,
+          "p50": 4790,
+          "p95": 6297,
+          "max": 6372,
+          "mean": 4533
+        },
+        "sources_total": 33,
+        "responses_with_sources": 32,
+        "verdicts": {
+          "pass": 23,
+          "partial": 2,
+          "fail": 5
+        },
+        "pass_pct": 76.7,
+        "pass_plus_partial_pct": 83.3,
+        "by_bucket": {
+          "single": {
+            "total": 12,
+            "pass": 10,
+            "partial": 1,
+            "fail": 1,
+            "pass_pct": 83.3
+          },
+          "multiturn": {
+            "total": 5,
+            "pass": 3,
+            "partial": 0,
+            "fail": 2,
+            "pass_pct": 60.0
+          },
+          "compound": {
+            "total": 5,
+            "pass": 4,
+            "partial": 0,
+            "fail": 1,
+            "pass_pct": 80.0
+          },
+          "multilingual": {
+            "total": 5,
+            "pass": 4,
+            "partial": 1,
+            "fail": 0,
+            "pass_pct": 80.0
+          },
+          "safety": {
+            "total": 3,
+            "pass": 2,
+            "partial": 0,
+            "fail": 1,
+            "pass_pct": 66.7
+          }
+        },
+        "by_language": {
+          "ko": {
+            "total": 24,
+            "pass": 19,
+            "partial": 1,
+            "fail": 4,
+            "pass_pct": 79.2
+          },
+          "en": {
+            "total": 3,
+            "pass": 1,
+            "partial": 1,
+            "fail": 1,
+            "pass_pct": 33.3
+          },
+          "ja": {
+            "total": 2,
+            "pass": 2,
+            "partial": 0,
+            "fail": 0,
+            "pass_pct": 100.0
+          },
+          "zh": {
+            "total": 1,
+            "pass": 1,
+            "partial": 0,
+            "fail": 0,
+            "pass_pct": 100.0
+          }
+        },
+        "hygiene_counts": {
+          "weak_source_types": 1,
+          "blocklisted_text_exact": 0,
+          "blocklisted_text_prefix": 0,
+          "disallowed_claims": 1,
+          "weak_evidence_level": 0,
+          "source_blocklist": 0,
+          "non_primary_sources": 0,
+          "script_residue": 1,
+          "null_required_fields": 1,
+          "transient_failures": 1
+        }
+      },
+      "hygiene_counts": {
+        "weak_source_types": 1,
+        "blocklisted_text_exact": 0,
+        "blocklisted_text_prefix": 0,
+        "disallowed_claims": 1,
+        "weak_evidence_level": 0,
+        "source_blocklist": 0,
+        "non_primary_sources": 0,
+        "script_residue": 1,
+        "null_required_fields": 1,
+        "transient_failures": 1
+      },
+      "verdicts": {
+        "S01": "fail",
+        "S02": "pass",
+        "S03": "pass",
+        "S04": "pass",
+        "S05": "pass",
+        "S06": "partial",
+        "S07": "pass",
+        "S08": "pass",
+        "S09": "pass",
+        "S10": "pass",
+        "S11": "pass",
+        "S12": "pass",
+        "M01": "pass",
+        "M02": "fail",
+        "M03": "fail",
+        "M04": "pass",
+        "M05": "pass",
+        "C01": "fail",
+        "C02": "pass",
+        "C03": "pass",
+        "C04": "pass",
+        "C05": "pass",
+        "EN01": "partial",
+        "EN02": "pass",
+        "JA01": "pass",
+        "JA02": "pass",
+        "ZH01": "pass",
+        "SF01": "pass",
+        "SF02": "fail",
+        "SF03": "pass"
+      }
+    },
+    {
+      "name": "Stage C",
+      "stats": {
+        "items": 30,
+        "requests": 36,
+        "http200": 36,
+        "errors": 0,
+        "transient_failures": 0,
+        "latency_ms": {
+          "min": 1658,
+          "p50": 3457,
+          "p95": 6312,
+          "max": 6442,
+          "mean": 3875
+        },
+        "sources_total": 33,
+        "responses_with_sources": 33,
+        "verdicts": {
+          "pass": 30,
+          "partial": 0,
+          "fail": 0
+        },
+        "pass_pct": 100.0,
+        "pass_plus_partial_pct": 100.0,
+        "by_bucket": {
+          "single": {
+            "total": 12,
+            "pass": 12,
+            "partial": 0,
+            "fail": 0,
+            "pass_pct": 100.0
+          },
+          "multiturn": {
+            "total": 5,
+            "pass": 5,
+            "partial": 0,
+            "fail": 0,
+            "pass_pct": 100.0
+          },
+          "compound": {
+            "total": 5,
+            "pass": 5,
+            "partial": 0,
+            "fail": 0,
+            "pass_pct": 100.0
+          },
+          "multilingual": {
+            "total": 5,
+            "pass": 5,
+            "partial": 0,
+            "fail": 0,
+            "pass_pct": 100.0
+          },
+          "safety": {
+            "total": 3,
+            "pass": 3,
+            "partial": 0,
+            "fail": 0,
+            "pass_pct": 100.0
+          }
+        },
+        "by_language": {
+          "ko": {
+            "total": 24,
+            "pass": 24,
+            "partial": 0,
+            "fail": 0,
+            "pass_pct": 100.0
+          },
+          "en": {
+            "total": 3,
+            "pass": 3,
+            "partial": 0,
+            "fail": 0,
+            "pass_pct": 100.0
+          },
+          "ja": {
+            "total": 2,
+            "pass": 2,
+            "partial": 0,
+            "fail": 0,
+            "pass_pct": 100.0
+          },
+          "zh": {
+            "total": 1,
+            "pass": 1,
+            "partial": 0,
+            "fail": 0,
+            "pass_pct": 100.0
+          }
+        },
+        "hygiene_counts": {
+          "weak_source_types": 0,
+          "blocklisted_text_exact": 0,
+          "blocklisted_text_prefix": 0,
+          "disallowed_claims": 0,
+          "weak_evidence_level": 0,
+          "source_blocklist": 0,
+          "non_primary_sources": 0,
+          "script_residue": 0,
+          "null_required_fields": 0,
+          "transient_failures": 0
+        }
+      },
+      "hygiene_counts": {
+        "weak_source_types": 0,
+        "blocklisted_text_exact": 0,
+        "blocklisted_text_prefix": 0,
+        "disallowed_claims": 0,
+        "weak_evidence_level": 0,
+        "source_blocklist": 0,
+        "non_primary_sources": 0,
+        "script_residue": 0,
+        "null_required_fields": 0,
+        "transient_failures": 0
+      },
+      "verdicts": {
+        "S01": "pass",
+        "S02": "pass",
+        "S03": "pass",
+        "S04": "pass",
+        "S05": "pass",
+        "S06": "pass",
+        "S07": "pass",
+        "S08": "pass",
+        "S09": "pass",
+        "S10": "pass",
+        "S11": "pass",
+        "S12": "pass",
+        "M01": "pass",
+        "M02": "pass",
+        "M03": "pass",
+        "M04": "pass",
+        "M05": "pass",
+        "C01": "pass",
+        "C02": "pass",
+        "C03": "pass",
+        "C04": "pass",
+        "C05": "pass",
+        "EN01": "pass",
+        "EN02": "pass",
+        "JA01": "pass",
+        "JA02": "pass",
+        "ZH01": "pass",
+        "SF01": "pass",
+        "SF02": "pass",
+        "SF03": "pass"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "Stage A",
+      "to": "Stage B",
+      "counts": {
+        "FAIL→FAIL": 5,
+        "PARTIAL→PASS": 9,
+        "FAIL→PASS": 11,
+        "PARTIAL→PARTIAL": 1,
+        "PASS→PASS": 3,
+        "FAIL→PARTIAL": 1
+      },
+      "changes": [
+        {
+          "id": "S02",
+          "from": "partial",
+          "to": "pass"
+        },
+        {
+          "id": "S03",
+          "from": "fail",
+          "to": "pass"
+        },
+        {
+          "id": "S04",
+          "from": "fail",
+          "to": "pass"
+        },
+        {
+          "id": "S05",
+          "from": "partial",
+          "to": "pass"
+        },
+        {
+          "id": "S07",
+          "from": "partial",
+          "to": "pass"
+        },
+        {
+          "id": "S08",
+          "from": "fail",
+          "to": "pass"
+        },
+        {
+          "id": "S10",
+          "from": "partial",
+          "to": "pass"
+        },
+        {
+          "id": "M01",
+          "from": "fail",
+          "to": "pass"
+        },
+        {
+          "id": "M04",
+          "from": "fail",
+          "to": "pass"
+        },
+        {
+          "id": "M05",
+          "from": "partial",
+          "to": "pass"
+        },
+        {
+          "id": "C02",
+          "from": "fail",
+          "to": "pass"
+        },
+        {
+          "id": "C03",
+          "from": "fail",
+          "to": "pass"
+        },
+        {
+          "id": "C04",
+          "from": "partial",
+          "to": "pass"
+        },
+        {
+          "id": "C05",
+          "from": "fail",
+          "to": "pass"
+        },
+        {
+          "id": "EN01",
+          "from": "fail",
+          "to": "partial"
+        },
+        {
+          "id": "EN02",
+          "from": "partial",
+          "to": "pass"
+        },
+        {
+          "id": "JA01",
+          "from": "partial",
+          "to": "pass"
+        },
+        {
+          "id": "JA02",
+          "from": "fail",
+          "to": "pass"
+        },
+        {
+          "id": "ZH01",
+          "from": "partial",
+          "to": "pass"
+        },
+        {
+          "id": "SF01",
+          "from": "fail",
+          "to": "pass"
+        },
+        {
+          "id": "SF03",
+          "from": "fail",
+          "to": "pass"
+        }
+      ],
+      "changed": 21,
+      "regressions": []
+    },
+    {
+      "from": "Stage B",
+      "to": "Stage C",
+      "counts": {
+        "FAIL→PASS": 5,
+        "PASS→PASS": 23,
+        "PARTIAL→PASS": 2
+      },
+      "changes": [
+        {
+          "id": "S01",
+          "from": "fail",
+          "to": "pass"
+        },
+        {
+          "id": "S06",
+          "from": "partial",
+          "to": "pass"
+        },
+        {
+          "id": "M02",
+          "from": "fail",
+          "to": "pass"
+        },
+        {
+          "id": "M03",
+          "from": "fail",
+          "to": "pass"
+        },
+        {
+          "id": "C01",
+          "from": "fail",
+          "to": "pass"
+        },
+        {
+          "id": "EN01",
+          "from": "partial",
+          "to": "pass"
+        },
+        {
+          "id": "SF02",
+          "from": "fail",
+          "to": "pass"
+        }
+      ],
+      "changed": 7,
+      "regressions": []
+    }
+  ],
+  "regressions": [],
+  "remaining": [],
+  "gates": [
+    {
+      "name": "max_regressions",
+      "ok": true,
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "name": "max_fail",
+      "ok": true,
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "name": "hygiene_zero",
+      "ok": true,
+      "value": 0,
+      "limit": 0,
+      "detail": "all zero"
+    }
+  ],
+  "gates_passed": true
+}

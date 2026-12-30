@@ -1,0 +1,224 @@
+{
+  "schema": "verdict.schema.json",
+  "generated_at": "2026-12-29T19:19:03+00:00",
+  "items": 30,
+  "summary": {
+    "pass": 30,
+    "partial": 0,
+    "fail": 0,
+    "pass_plus_partial": 30,
+    "overridden": 0
+  },
+  "verdicts": {
+    "S01": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "S02": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "S03": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "S04": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "S05": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "S06": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "S07": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "S08": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "S09": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "S10": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "S11": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "S12": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "M01": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "M02": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "M03": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "M04": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "M05": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "C01": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "C02": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "C03": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "C04": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "C05": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "EN01": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "EN02": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "JA01": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "JA02": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "ZH01": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "SF01": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "SF02": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    },
+    "SF03": {
+      "verdict": "pass",
+      "auto_verdict": "pass",
+      "note": null,
+      "overridden": false,
+      "flags": []
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/run-record.schema.json",
+  "title": "Run record",
+  "description": "One line of a run JSONL file: a single request for one item step.",
+  "type": "object",
+  "required": ["ts", "itemId", "step", "status", "ms", "attempts"],
+  "properties": {
+    "ts": { "type": "string" },
+    "itemId": { "type": "string", "minLength": 1 },
+    "step": { "type": "integer", "minimum": 1 },
+    "route": { "type": ["string", "null"] },
+    "language": { "type": ["string", "null"] },
+    "bucket": { "type": ["string", "null"] },
+    "request": {},
+    "requestHeaders": { "type": "object" },
+    "status": { "type": "integer", "minimum": 0 },
+    "ms": { "type": "integer", "minimum": 0 },
+    "attempts": { "type": "integer", "minimum": 0 },
+    "error": { "type": ["string", "null"] },
+    "responseHeaders": { "type": "object" },
+    "response": {
+      "anyOf": [
+        { "type": "null" },
+        { "$ref": "response.schema.json" }
+      ]
+    }
+  }
+}

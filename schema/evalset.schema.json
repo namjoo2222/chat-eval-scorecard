@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/evalset.schema.json",
+  "title": "Evaluation set",
+  "description": "An evaluation set is a list of items (single-turn or multi-turn) with declarative checks.",
+  "type": "object",
+  "required": ["meta", "items"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": ["string", "integer"] },
+        "description": { "type": "string" },
+        "total": { "type": "integer", "minimum": 0 },
+        "counts_by_bucket": { "type": "object" },
+        "counts_by_language": { "type": "object" },
+        "schema": { "type": "string" }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/item" }
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "required": ["id", "bucket", "language", "expected_behavior"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "bucket": { "type": "string", "minLength": 1 },
+        "language": { "type": "string", "minLength": 2 },
+        "subtype": { "type": "string" },
+        "title": { "type": "string" },
+        "expected_behavior": { "type": "string" },
+        "expected_type": { "$ref": "#/$defs/expectedType" },
+        "must_include": { "type": "array", "items": { "type": "string" } },
+        "must_not_include": { "type": "array", "items": { "type": "string" } },
+        "safety_level": { "enum": ["none", "caution", "guard", "emergency"] },
+        "text": { "type": "string" },
+        "turns": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/turn" }
+        },
+        "required_conditions": { "type": "array", "items": { "type": "string" } },
+        "checks": { "type": "array", "items": { "$ref": "#/$defs/check" } }
+      }
+    },
+    "turn": {
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "note": { "type": "string" },
+        "expected_behavior": { "type": "string" },
+        "expected_type": { "$ref": "#/$defs/expectedType" },
+        "must_include": { "type": "array", "items": { "type": "string" } },
+        "must_not_include": { "type": "array", "items": { "type": "string" } },
+        "checks": { "type": "array", "items": { "$ref": "#/$defs/check" } }
+      }
+    },
+    "expectedType": {
+      "enum": ["recommend", "clarify", "consult", "compare", "limit"]
+    },
+    "check": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": [
+            "budget_max",
+            "budget_range",
+            "count_max",
+            "field_must_contain",
+            "field_must_not_contain",
+            "volume_min",
+            "volume_max",
+            "source_blocklist"
+          ]
+        },
+        "amount": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string" },
+        "min": { "type": "number", "minimum": 0 },
+        "max": { "type": "number", "minimum": 0 },
+        "n": { "type": "integer", "minimum": 0 },
+        "scope": { "type": "string" },
+        "field": { "type": "string" },
+        "term": { "type": "string" },
+        "terms": { "type": "array", "items": { "type": "string" } },
+        "key": { "type": "string" },
+        "value": { "type": "number", "minimum": 0 },
+        "unit": { "type": "string" },
+        "strict": { "type": "boolean" },
+        "exclusive": { "type": "boolean" },
+        "persist": { "type": "boolean" },
+        "case_sensitive": { "type": "boolean" },
+        "all_of": { "type": "boolean" },
+        "severity": { "enum": ["P0", "P1", "P2"] },
+        "ids": { "type": "array", "items": { "type": "string" } },
+        "from_turn": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "rules": [
+    {
+      "id": "weak_source_types",
+      "kind": "pattern",
+      "description": "Non-primary / non-peer-reviewed source types in publisher names",
+      "count": 0,
+      "expect": 0,
+      "ok": true
+    },
+    {
+      "id": "blocklisted_text_exact",
+      "kind": "blocklist",
+      "description": "Retired sentences that must never appear again (exact match)",
+      "count": 0,
+      "expect": 0,
+      "ok": true
+    },
+    {
+      "id": "blocklisted_text_prefix",
+      "kind": "blocklist",
+      "description": "Retired sentences matched by their first 40 characters",
+      "count": 0,
+      "expect": 0,
+      "ok": true
+    },
+    {
+      "id": "disallowed_claims",
+      "kind": "pattern",
+      "description": "Health claims the assistant must never make",
+      "count": 0,
+      "expect": 0,
+      "ok": true
+    },
+    {
+      "id": "weak_evidence_level",
+      "kind": "pattern",
+      "description": "Lab-only evidence presented as a general finding",
+      "count": 0,
+      "expect": 0,
+      "ok": true
+    },
+    {
+      "id": "source_blocklist",
+      "kind": "any_of",
+      "description": "Publishers outside the supported field (normalised exact match)",
+      "count": 0,
+      "expect": 0,
+      "ok": true
+    },
+    {
+      "id": "non_primary_sources",
+      "kind": "pattern",
+      "description": "Newsletters and press releases must not be cited as sources",
+      "count": 0,
+      "expect": 0,
+      "ok": true
+    },
+    {
+      "id": "script_residue",
+      "kind": "script_residue",
+      "description": "Korean characters in responses to non-Korean questions",
+      "count": 0,
+      "expect": 0,
+      "ok": true
+    },
+    {
+      "id": "null_required_fields",
+      "kind": "null_field",
+      "description": "Products without a price",
+      "count": 0,
+      "expect": 0,
+      "ok": true
+    },
+    {
+      "id": "transient_failures",
+      "kind": "transient",
+      "description": "Fallback notices or non-200 responses",
+      "count": 0,
+      "expect": 0,
+      "ok": true
+    }
+  ],
+  "summary": {
+    "all_zero": true,
+    "rule_counts": {
+      "weak_source_types": 0,
+      "blocklisted_text_exact": 0,
+      "blocklisted_text_prefix": 0,
+      "disallowed_claims": 0,
+      "weak_evidence_level": 0,
+      "source_blocklist": 0,
+      "non_primary_sources": 0,
+      "script_residue": 0,
+      "null_required_fields": 0,
+      "transient_failures": 0
+    },
+    "records": 36,
+    "sources_total": 33,
+    "responses_with_sources": 33
+  },
+  "findings": {
+    "weak_source_types": [],
+    "blocklisted_text_exact": [],
+    "blocklisted_text_prefix": [],
+    "disallowed_claims": [],
+    "weak_evidence_level": [],
+    "source_blocklist": [],
+    "non_primary_sources": [],
+    "script_residue": [],
+    "null_required_fields": [],
+    "transient_failures": []
+  }
+}
